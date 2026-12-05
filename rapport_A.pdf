@@ -1,0 +1,59 @@
+%PDF-1.4
+%âãÏÓ
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+6 0 obj
+<< /Length 2413 >>
+stream
+BT /F2 19 Tf 1 0 0 1 50 787 Tm (My First Chatbot — Bilan de la partie A) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 763 Tm (Daniel \(A\) / Léa \(B\) — Python for Databases) Tj ET
+BT /F2 13 Tf 1 0 0 1 50 734 Tm (Ce qui est prêt côté A) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 716 Tm (Le code de nettoyage lit les discours, met le texte en minuscules et remplace la) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 700 Tm (ponctuation par des séparateurs. Les accents sont gardés. Les copies vont dans) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 684 Tm (cleaned/ et gardent le nom de la source. La liste des présidents est dédupliquée.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 663 Tm (Le menu d’analyse affiche les mots les plus fréquents de Chirac après filtrage, compte) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 647 Tm (les mentions du mot exact « nation » et distingue climat, écologie ou les deux. Ce) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 631 Tm (dernier classement se fait par mots-clés : il ne comprend pas le contexte complet.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 610 Tm (Le menu chatbot appelle la recherche de Léa, puis ouvre le fichier original pour) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 594 Tm (prendre le premier passage entre deux points qui contient le mot choisi. Ça garde les) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 578 Tm (accents et la casse du discours. Une petite introduction est ajoutée selon la) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 562 Tm (question.) Tj ET
+BT /F2 13 Tf 1 0 0 1 50 528 Tm (À finir avec Léa) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 510 Tm (Mettre les huit sources dans speeches/ et générer cleaned/. Intégrer tfidf.py et) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 494 Tm (retrieval.py sans changer les signatures convenues. Rejouer la question du sujet sur) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 478 Tm (le climat, puis une question vide et une question hors corpus.) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 457 Tm (Si le mot sélectionné n’est pas dans le discours retenu, le menu signale qu’aucune) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 441 Tm (phrase n’a été trouvée. Il reste à décider en binôme si la recherche doit choisir un) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 425 Tm (autre mot dans ce cas. Le test de bout en bout n’est pas validé ici.) Tj ET
+BT /F2 13 Tf 1 0 0 1 50 391 Tm (À retenir pour l’oral) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 373 Tm (On cherche dans les textes nettoyés, mais on répond avec les textes originaux. Le) Tj ET
+BT /F1 11 Tf 1 0 0 1 50 357 Tm (chatbot extrait un passage : il ne rédige pas une nouvelle réponse.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000354 00000 n 
+0000000456 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2920
+%%EOF

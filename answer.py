@@ -1,36 +1,59 @@
-"""answer.py - couloir de A : construction de la reponse (taches 22, 24, 25).
+"""Partie A : extrait une phrase du discours original et la présente."""
 
-Fonction publiee pour main.py : build_answer(question, cleaned_filename, word)
-"""
+import os
 
-# Debuts de reponse selon le debut de la question (a completer, aussi en francais).
+from config import SPEECHES_DIR
+from preprocessing import tokenize
+
+
 QUESTION_STARTERS = {
-    "How": "After analysing the text, ",
-    "Why": "Because ",
-    "Can you": "Yes, of course! ",
+    ("peux", "tu"): "Bien sûr. Voici un extrait : ",
+    ("pouvez", "vous"): "Bien sûr. Voici un extrait : ",
+    ("pourquoi",): "Voici un passage qui peut éclairer la question : ",
+    ("comment",): "Voici ce que dit le discours : ",
+    ("can", "you"): "Of course. Here is an excerpt: ",
+    ("why",): "This passage may help explain: ",
+    ("how",): "Here is what the speech says: ",
 }
 
 
-def cleaned_to_speech_filename(cleaned_filename):
-    """TODO (A, tache 22) : nom dans cleaned/ -> chemin du fichier correspondant dans speeches/."""
-    raise NotImplementedError("Tache 22 : a ecrire par A")
+def original_path(cleaned_filename, speeches_dir=SPEECHES_DIR):
+    """Retrouve le .txt source ayant exactement le même nom."""
+    if (not cleaned_filename or not cleaned_filename.lower().endswith(".txt")
+            or "/" in cleaned_filename or "\\" in cleaned_filename):
+        raise ValueError("Nom de fichier de discours invalide.")
+    return os.path.join(speeches_dir, cleaned_filename)
 
 
-def find_sentence(speech_path, word):
-    """TODO (A, tache 24) : phrase (entre deux points) contenant la premiere occurrence de `word`.
+def first_sentence_with_word(text, word):
+    """Cherche un mot entier dans le premier segment délimité par des points."""
+    keyword = tokenize(word)
+    if len(keyword) != 1:
+        return ""
+    for segment in text.split("."):
+        if keyword[0] in tokenize(segment):
+            return " ".join(segment.split())
+    return ""
 
-    A chercher dans speeches/ (cleaned/ n'a plus de points), en comparant en minuscules.
-    """
-    raise NotImplementedError("Tache 24 : a ecrire par A")
 
-
-def format_answer(question, sentence):
-    """TODO (A, tache 25) : majuscule initiale, point final, debut adapte a la question."""
-    raise NotImplementedError("Tache 25 : a ecrire par A")
+def response_starter(question):
+    tokens = tokenize(question)
+    for prefix, starter in QUESTION_STARTERS.items():
+        if tuple(tokens[:len(prefix)]) == prefix:
+            return starter
+    return "Voici un extrait du discours : "
 
 
 def build_answer(question, cleaned_filename, word):
-    """Contrat avec B/main : question brute + fichier de cleaned/ + mot-cle -> reponse finale."""
-    speech_path = cleaned_to_speech_filename(cleaned_filename)
-    sentence = find_sentence(speech_path, word)
-    return format_answer(question, sentence)
+    """Fonction d’interface : retourne la réponse finale sous forme de texte."""
+    try:
+        with open(original_path(cleaned_filename), encoding="utf-8-sig") as file:
+            text = file.read().replace("\x9c", "œ").replace("\x8c", "Œ")
+    except (OSError, ValueError):
+        return "Je ne peux pas lire le discours original correspondant."
+    sentence = first_sentence_with_word(text, word) if word else ""
+    if not sentence:
+        return "Je n’ai trouvé aucune phrase contenant ce mot dans le discours sélectionné."
+    sentence = sentence[0].upper() + sentence[1:]
+    sentence = sentence.rstrip("!?;: ") + "."
+    return response_starter(question) + sentence
