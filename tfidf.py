@@ -211,3 +211,34 @@ def get_highest_tfidf_words(cleaned_dir):
                 best_words.append(corpus["vocabulary"][index])
                 break
     return best_words
+
+def get_top_tfidf_words(cleaned_dir, count=10):
+    """Retourne les `count` mots au TF-IDF le plus eleve, sous la forme (mot, score, fichier).
+
+    Chaque mot compte une seule fois, avec son meilleur score dans un document.
+    Classement decroissant ; a egalite, ordre alphabetique.
+    """
+    corpus = load_corpus(cleaned_dir)
+
+    # Un candidat par mot : son meilleur score et le fichier correspondant.
+    candidates = []
+    for index in range(len(corpus["vocabulary"])):
+        best_score = 0.0
+        best_file = ""
+        for column in range(len(corpus["filenames"])):
+            score = corpus["matrix"][index][column]
+            if score > best_score:
+                best_score = score
+                best_file = corpus["filenames"][column]
+        if best_score > 0:
+            candidates.append((corpus["vocabulary"][index], best_score, best_file))
+
+    # Selection des `count` meilleurs, sans fonction de tri predefinie.
+    top = []
+    while len(top) < count and len(candidates) > 0:
+        best_position = 0
+        for position in range(1, len(candidates)):
+            if candidates[position][1] > candidates[best_position][1]:
+                best_position = position
+        top.append(candidates.pop(best_position))
+    return top
