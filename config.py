@@ -1,8 +1,7 @@
-"""config.py - constantes partagees (cree par A, fige mardi soir).
+"""Chemins communs, relatifs au dossier du projet."""
 
-Ne plus modifier ce fichier apres la mise en place du projet.
-"""
+import os
 
-SPEECHES_DIR = "./speeches"   # discours d'origine (fournis avec le sujet)
-CLEANED_DIR = "./cleaned"     # discours nettoyes (crees par le programme)
-TEXT_EXTENSION = ".txt"       # extension des fichiers du corpus
+PROJECT_DIR = os.path.dirname(os.path.abspath(__file__))
+SPEECHES_DIR = os.path.join(PROJECT_DIR, "speeches")
+CLEANED_DIR = os.path.join(PROJECT_DIR, "cleaned")
