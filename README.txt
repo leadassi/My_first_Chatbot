@@ -1,76 +1,263 @@
-MY FIRST CHATBOT — Daniel (A) / Léa (B)
+================================================================================
+MY FIRST CHATBOT - Python for Databases, Project 1 (2026-2027)
+================================================================================
 
-PRÉREQUIS
-Python 3.8 ou supérieur. La partie A du chatbot n’utilise que le module os
-et les fonctions de base de Python. Aucun paquet à installer pour A.
+Pair:  Person A = Daniel      Person B = Léa
+Submission date: 6 December 2026
 
-INSTALLATION
-1. Placez les huit .txt du sujet dans speeches/, à côté de main.py.
-   Conservez si possible les noms des originaux fournis par l’enseignant.
-   Si vous n’avez que les textes du chat, enregistrez-les séparément en UTF-8,
-   dans cet ordre (noms proposés, pas nécessairement les noms officiels) :
-     1. Nomination_Chirac2.txt
-     2. Nomination_Giscard d’Estaing.txt
-     3. Nomination_Hollande.txt
-     4. Nomination_Macron.txt
-     5. Nomination_Mitterrand1.txt
-     6. Nomination_Mitterrand2.txt
-     7. Nomination_Sarkozy.txt
-     8. Nomination_Chirac1.txt
-   Ne copiez pas le PDF ou le plan dans speeches/.
-2. Lancez : python preprocessing.py
-   cleaned/ doit contenir 8 copies avec les mêmes noms que les originaux.
-   Si vous renommez une source, retirez l’ancienne copie signalée dans cleaned/.
-3. Lancez : python main.py (ou python3 main.py selon l’installation).
-   Le programme refait le nettoyage au démarrage avant de charger B.
+A chatbot based on the TF-IDF method. It answers a question by finding, in a
+corpus of 8 presidential inaugural speeches, the document closest to the
+question (cosine similarity), then returning the sentence of the original
+speech that contains the most characteristic word of the question.
 
-UTILISATION
-1 : analyses. Les choix 3 à 6 fonctionnent sans les fichiers de Léa.
-    Les choix 1 et 2 dépendent de tfidf.py.
-2 : questions, avec retrieval.py. « /retour » revient au menu.
-0 : quitte depuis le menu principal ou revient depuis le menu d’analyse.
 
-FICHIERS
-config.py        : chemins du corpus, relatifs à la racine du projet.
-preprocessing.py : liste des fichiers, présidents, tokenize et nettoyage.
-analysis.py      : fréquences Chirac, « nation », climat et écologie.
-answer.py        : recherche de la première phrase et format de la réponse.
-main.py          : menus et intégration des fonctions de B.
-README.txt       : démarrage, usage et vérifications.
-rapport_A.pdf    : bilan court de la partie A, à relire avant remise.
-speeches/        : discours sources en UTF-8.
-cleaned/         : copies nettoyées générées en UTF-8.
-tfidf.py         : partie B, à intégrer, non générée ici.
-retrieval.py     : partie B, à intégrer, non générée ici.
-test_chatbot.py  : tests du binôme prévus côté B, non générés ici.
-test_corpus/     : mini-corpus prévu côté B, non généré ici.
+Requirements
+------------
+- Python 3.8 or later.
+- No external library to install. Only the standard module `os` is used by
+  Part A, and only `os` and `math` (log10 and square root) by Part B.
 
-VÉRIFICATIONS MANUELLES À FAIRE
-- Dans Python : from preprocessing import tokenize
-  Puis : tokenize("Elle-même et l’État.")
-  Attendu : ['elle', 'même', 'et', 'l', 'état'].
-- Option 1 puis 6 : six noms distincts, si les huit sources sont en place.
-- Dans Python : from answer import first_sentence_with_word
-  Puis : first_sentence_with_word("Le microclimat change. Le Climat évolue.", "climat")
-  Attendu : 'Le Climat évolue'.
-- Avec B, poser : « Peux-tu me dire comment une nation peut-elle prendre soin
-  du climat ? » Comparer le résultat à l’exemple du sujet (Macron, « climat »).
-  Le nom réel du fichier peut différer. Tester aussi une question vide et une
-  question dont aucun mot n’appartient au corpus.
-- À valider avec B : si le meilleur mot de la question est absent du document
-  choisi, le signaler ou convenir d’un mot de repli qui y figure. A affiche
-  déjà un message explicite si le mot est absent. Aucun résultat n’est forcé.
+Project contents
+----------------
+main.py             Main program (menus, chatbot mode)
+config.py           Shared constants (paths to speeches/ and cleaned/)
+preprocessing.py    Presidents' names, text cleaning, creation of cleaned/
+analysis.py         Part I analyses (Chirac, "nation", climate and ecology)
+answer.py           Answer construction (sentence search, formatting)
+tfidf.py            TF, IDF, TF-IDF matrix, Part I features
+retrieval.py        From the question to the document and the keyword (cosine)
+test_chatbot.py     Automated tests (uses test_corpus/)
+test_corpus/        Small 3-text corpus for the tests
+speeches/           Original speeches (provided with the brief)
+cleaned/            Cleaned speeches (created by the program)
+rapport_A.pdf       Short report on Part A (Daniel)
+README.txt          This file
 
-CONVENTIONS ET LIMITES
-Les accents et les nombres sont conservés. « nation » est compté comme mot
-entier, au singulier. Climat et écologie sont repérés par mots et expressions,
-pas par compréhension du sens. Une phrase est séparée par un point, comme
-demandé par le sujet ; les abréviations peuvent aussi créer une coupure.
-La question d’exemple est en français dans la capture du sujet ; les débuts de
-réponse anglais ne traduisent pas la question ni le discours.
 
-DATES
-Le sujet annonce le 2 décembre 2026 à 12 h pour le dépôt et une soutenance le
-2 décembre pendant la séance. Le 5 décembre 2026 est la cible du plan interne,
-pas une prolongation confirmée. Vérifier la situation sur Moodle et auprès de
-l’enseignant avant de considérer le dépôt comme possible.
+--------------------------------------------------------------------------------
+1. HOW TO RUN THE PROJECT
+--------------------------------------------------------------------------------
+
+  1. Check if the 8 speech files from the brief are in the  speeches/  folder.
+  2. From the project root, run:          python main.py
+     (use python3 if that is how Python is installed on your machine).
+     At start-up the program rebuilds  cleaned/  from  speeches/ ; the cleaned
+     files keep the same names as the originals. To rebuild cleaned/ without
+     opening the menu, run:               python preprocessing.py
+  3. Main menu:
+        1 - Analyse the speeches (Part I features)
+        2 - Ask a question (chatbot mode, Part II)
+        0 - Quit
+  4. Analysis menu (option 1):
+        1 - Least important words (TF-IDF = 0 in every file)
+        2 - Word(s) with the highest TF-IDF score
+        3 - Words most used by Chirac (stop words excluded)
+        4 - Mentions of "nation" and who uses it most
+        5 - Climate and ecology (who mentions one, the other, or both)
+        6 - List of presidents (without duplicates)
+        0 - Back
+  5. Chatbot mode: type a question in French; type /retour to go back to the menu.
+
+Example (question taken from the brief):
+  Vous : Peux-tu me dire comment une nation peut-elle prendre soin du climat ?
+  Chatbot : Bien sûr. Voici un extrait : Et je songe bien sûr à François
+  Hollande, faisant oeuvre de précurseur avec l'Accord de Paris sur le climat
+  et protégeant les Français dans un monde frappé par le terrorisme.
+
+Tests for the calculation part (Part B):  python test_chatbot.py
+
+
+--------------------------------------------------------------------------------
+2. DIVISION OF WORK
+--------------------------------------------------------------------------------
+
+Principle: each person owns their files; no file is edited by both people. The
+two parts communicate only through three contact points (section 4).
+
+  PERSON A (Daniel): text, analyses, answer, user interface
+  PERSON B (Léa):    TF-IDF calculation, similarity, document selection, tests
+
+  File                 Owner     Role
+  -------------------  --------  ---------------------------------------------
+  config.py            A         Shared constants
+  preprocessing.py     A         Presidents' names and first names, text
+                                 cleaning, creation of cleaned/
+  analysis.py          A         Part I analyses (Chirac, "nation", climate and
+                                 ecology)
+  answer.py            A         Building the chatbot's answer
+  main.py              A         Menus and chatbot loop
+  rapport_A.pdf        A         Short report on Part A
+  README.txt           A         This file
+  tfidf.py             B         TF, IDF, TF-IDF matrix, Part I features
+                                 based on the matrix
+  retrieval.py         B         From a question to (document, keyword):
+                                 question vector, cosine similarity
+  test_chatbot.py      B         Automated tests
+  test_corpus/         B         Small 3-text corpus used by the tests
+  speeches/            -         Original speeches (provided)
+  cleaned/             -         Cleaned speeches (generated by the program)
+
+
+--------------------------------------------------------------------------------
+3. WHAT EACH PERSON DID
+--------------------------------------------------------------------------------
+
+3.1 PERSON A (DANIEL)  -  see rapport_A.pdf for the full report
+---------------------------------------------------------------
+
+  preprocessing.py   (Part I, basic functions of the brief)
+  ---------------------------------------------------------------------------
+  - Lists the .txt files of a folder.
+  - Extracts the president's name from each file name, ignoring the speech
+    number, and associates a first name with each president.
+  - Builds the list of presidents without duplicates (menu option 6).
+  - Cleans the text: lowercase, and every punctuation character (apostrophes
+    and hyphens included) becomes a separator, so "elle-même" gives "elle
+    même". Accents are kept.
+  - Writes the cleaned copy of each speech to cleaned/, in UTF-8 and with the
+    same file name as the original. The originals are never modified.
+  - Provides the tokeniser that B also uses for the question, so that the
+    corpus and the question follow exactly the same cleaning rules.
+
+  analysis.py   (Part I features)
+  ---------------------------------------------------------------------------
+  - Words most used by Chirac (his two speeches are combined), after removing
+    a list of stop words written by A (menu option 3).
+  - Mentions of the exact word "nation" for each president, and the president
+    who uses it most (menu option 4).
+  - Climate and ecology: which presidents mention climate only, ecology only,
+    or both (menu option 5). Detection is based on keywords and expressions.
+
+  answer.py   (answer generation, Part II)
+  ---------------------------------------------------------------------------
+  - Finds the file in speeches/ that matches the cleaned file chosen by B.
+  - Searches the original speech (not the cleaned one, which no longer has full
+    stops) for the first sentence, defined as the text between two full stops,
+    that contains the keyword.
+  - Formats the answer: capital first letter, final full stop, and an opening
+    phrase that depends on how the question starts (French and English
+    openings such as "Peux-tu", "Pourquoi", "Comment", "Can you", "Why", "How").
+  - Returns a clear message if the original speech cannot be read or if no
+    sentence contains the keyword.
+
+  main.py   (menus)
+  ---------------------------------------------------------------------------
+  - Rebuilds cleaned/ at start-up and warns if there are not 8 speeches.
+  - Main menu and Part I analysis menu (section 1).
+  - Chatbot loop: sends the question to B's analyse_question, then passes the
+    result to A's answer construction. Shows a message for an empty question
+    and when no useful word is found.
+
+
+3.2 PERSON B (LÉA)
+------------------
+
+  tfidf.py   (Part I: TF, IDF, matrix)
+  ---------------------------------------------------------------------------
+  list_text_files(directory, extension)
+      Sorted names of the .txt files in a folder.
+  read_text_file(path)
+      Reads a file in UTF-8.
+  split_words(text)
+      Splits a cleaned text into words (written by hand, without split()).
+  term_frequency(text)
+      TF: dictionary {word: number of occurrences in the text}.
+  idf_from_counts(counts_per_document)
+      Computes IDF = log10(number of documents / number of documents
+      containing the word) from each document's counts.
+  compute_idf(directory)
+      IDF of every word in a folder: {word: IDF}.
+  transpose(matrix)
+      Matrix transposition, without a predefined function.
+  build_tfidf_matrix(directory)
+      Returns (matrix, vocabulary, filenames): one row per word, one column
+      per document; vocabulary and files sorted.
+  load_corpus(directory) / clear_cache()
+      Builds the matrix once and keeps it in memory (speed).
+  get_unimportant_words(cleaned_dir)
+      Words whose TF-IDF is 0 in every file.            [feature 1, menu 1]
+  get_highest_tfidf_words(cleaned_dir)
+      Word(s) with the highest TF-IDF score.            [feature 2, menu 2]
+
+  retrieval.py   (Part II: from the question to the document)
+  ---------------------------------------------------------------------------
+  words_in_corpus(question_tokens, vocabulary)
+      Question words that appear in the corpus (intersection).  [brief II.2]
+  question_tfidf_vector(question_tokens, vocabulary, idf)
+      TF-IDF vector of the question, of length M (vocabulary size).
+                                                                 [brief II.3]
+  dot_product(vector_a, vector_b)
+      Dot product.                                             [brief II.4.a]
+  vector_norm(vector)
+      Vector norm.                                             [brief II.4.b]
+  cosine_similarity(vector_a, vector_b)
+      Cosine similarity (0 if a vector is zero).               [brief II.4.c]
+  most_relevant_document(doc_matrix, question_vector, filenames)
+      Name of the document closest to the question.              [brief II.5]
+  highest_tfidf_word(vector, vocabulary)
+      Word with the highest score in the question vector.        [brief II.6]
+  analyse_question(question, cleaned_dir)
+      Published function: returns (file name in cleaned/, keyword), or
+      (None, None) if the question contains no useful word (empty question,
+      words absent from the corpus, or words present in every document).
+
+  test_chatbot.py
+  ---------------------------------------------------------------------------
+  Checks TF, IDF, matrix, transposition, Part I features, cosine similarity,
+  question analysis and edge cases (empty question, words absent from the
+  corpus, words present in every document), on the 3 texts of test_corpus/.
+
+
+--------------------------------------------------------------------------------
+4. CONTACT POINTS BETWEEN A AND B
+--------------------------------------------------------------------------------
+
+  #  Provided by  Used by     Content
+  -  -----------  -----------  -----------------------------------------------
+  1  A            B            The cleaned/ folder and A's tokeniser, so that
+                               the question is cleaned like the corpus
+  2  B            A            get_unimportant_words and
+                               get_highest_tfidf_words (menu options 1 and 2)
+  3  B, then A    main.py (A)  B's analyse_question returns (file, keyword);
+                               A's answer construction turns it into the final
+                               reply
+
+Shared conventions: files are read and written in UTF-8; files in cleaned/ have
+the same names as those in speeches/; vocabulary and files are always sorted so
+that the matrix and the question vector stay aligned.
+
+
+--------------------------------------------------------------------------------
+5. HOW A QUESTION IS PROCESSED
+--------------------------------------------------------------------------------
+
+  Raw question
+    -> tokenisation (A, preprocessing.py)              cleaned words
+    -> words_in_corpus, question_tfidf_vector (B)      TF-IDF vector
+    -> most_relevant_document (B)                      closest file
+    -> highest_tfidf_word (B)                          keyword
+    -> sentence search in the original speech (A)      first sentence with it
+    -> answer formatting (A)                           final answer
+
+
+--------------------------------------------------------------------------------
+6. KNOWN LIMITS
+--------------------------------------------------------------------------------
+
+- A sentence ends at a full stop, as required by the brief; abbreviations can
+  also cut a sentence.
+- Climate and ecology are detected by keywords and expressions, not by
+  understanding the meaning.
+- The chatbot extracts a passage from a speech; it does not write a new answer.
+- If the best keyword of the question is not in the chosen document, the
+  chatbot says that no sentence was found.
+- Accents are kept in the cleaned files.
+
+
+--------------------------------------------------------------------------------
+7. PROGRESS
+--------------------------------------------------------------------------------
+
+  Part I (basic functions and features 1 to 5, temporary menu) : done
+  Part II (question to answer, final two-option menu)          : done
+  Part III (bonus)                                             : not implemented
